@@ -3,15 +3,17 @@
 import datetime
 import json
 import platform
+import re
 import subprocess
 import sys
 import time
-import re
 from contextlib import contextmanager
+
 import psutil
 from threadpoolctl import threadpool_info
-from .inputs import ROOT, digest, guard
+
 from .core import require
+from .inputs import ROOT, digest, guard
 
 
 def git(*args):

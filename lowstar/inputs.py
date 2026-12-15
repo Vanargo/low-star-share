@@ -1,11 +1,13 @@
 """Read the pinned Zenodo T3 archives, without extraction."""
 
 import hashlib
+import io
+from collections import Counter
 from pathlib import Path
 from zipfile import ZipFile
-from collections import Counter
-import io
+
 import numpy as np
+
 from .core import require
 
 ROOT = Path(__file__).resolve().parents[1]
