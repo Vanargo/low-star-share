@@ -12,16 +12,18 @@ for key in [
 
 import argparse
 import csv
-import sys
 import subprocess
+import sys
 from zipfile import BadZipFile
+
 from sklearn.exceptions import ConvergenceWarning
-from .record import directory, stage, write
-from .inputs import audit, IntegrityError
+
+from .flow import development, freeze, score
+from .inputs import IntegrityError, audit
+from .model import fit, predict
 from .overlap import overlap
 from .pairs import pairs
-from .model import fit, predict
-from .flow import development, freeze, score
+from .record import directory, stage, write
 from .report import review
 
 
