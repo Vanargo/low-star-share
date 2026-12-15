@@ -57,12 +57,50 @@ def binary(a):
     return (lo + hi) / 2
 
 
+def refine(a, q):
+    """Newton steps on the active face, with feasible backtracking."""
+    for _ in range(12):
+        loss, g = objective(a, q)
+        if q @ g - g.min() < 1e-10:
+            break
+        pivot = int(q.argmax())
+        free = np.where((q > 1e-12) | (g < q @ g - 1e-9))[0]
+        free = free[free != pivot]
+        if not len(free):
+            break
+        z = (a[:, free] - a[:, [pivot]]) / (a @ q)[:, None]
+        step = np.zeros_like(q)
+        try:
+            step[free] = np.linalg.solve(z.T @ z / len(a), g[pivot] - g[free])
+        except np.linalg.LinAlgError:
+            break
+        step[pivot] = -step.sum()
+        if not np.any(step < 0):
+            break
+        t = min(1.0, np.min(-q[step < 0] / step[step < 0]))
+        for _ in range(20):
+            trial = np.maximum(q + t * step, 0.0)
+            trial /= trial.sum()
+            if objective(a, trial)[0] <= loss + 1e-15:
+                q = trial
+                break
+            t *= 0.5
+        else:
+            break
+    return q
+
+
 def adjust(r, s, lower=None):
     k = len(s)
     a = r / s
     log = []
     singular = np.linalg.svd(a[:, :-1] - a[:, [-1]], compute_uv=False)
-    if len(singular) < k - 1 or singular[-1] <= 1e-10 * singular[0]:
+    if (
+        len(singular) < k - 1
+        or singular[-1] <= 1e-10 * singular[0]
+        or np.all(r == r[0])
+        and np.allclose(r[0], s, atol=1e-15, rtol=0)
+    ):
         return None, {"reason": "insufficient rank", "attempts": log}
     check = binary(a) if k == 2 else None
     for tol, steps in [(1e-12, 1000), (1e-14, 2000)]:
@@ -93,6 +131,9 @@ def adjust(r, s, lower=None):
                 )
                 q = q.clip(0, 1)
                 q /= q.sum()
+                if steps == 2000:
+                    info["before_refinement"] = q.tolist()
+                    q = refine(a, q)
                 loss, g = objective(a, q)
                 require(np.isfinite(loss), "zero likelihood")
                 gap = float(q @ g - g.min())

@@ -1,10 +1,11 @@
 """Investigate feature matches without interpreting them as review IDs."""
 
 from collections import Counter, defaultdict
-from zipfile import ZipFile
 from hashlib import sha256
-from .inputs import batches, archive, guard, identity
-from .record import stage, write, read
+from zipfile import ZipFile
+
+from .inputs import archive, batches, guard, identity
+from .record import read, stage, write
 
 
 def overlap(name, audit):

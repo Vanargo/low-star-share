@@ -1,7 +1,8 @@
 from collections import Counter, defaultdict
 from hashlib import sha256
 from zipfile import ZipFile
-from .inputs import batches, archive
+
+from .inputs import archive, batches
 from .record import stage, write
 
 
