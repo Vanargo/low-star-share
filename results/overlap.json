@@ -1,0 +1,18 @@
+{
+  "dev": {
+    "rows_matching_training": 353,
+    "products_affected": 6,
+    "max_matching_rows_per_product": 188,
+    "distinct_shared": 307,
+    "distinct_with_multiple_training_labels": 0,
+    "most_frequent_match": 2
+  },
+  "test": {
+    "rows_matching_training": 382,
+    "products_affected": 17,
+    "max_matching_rows_per_product": 93,
+    "distinct_shared": 318,
+    "distinct_with_multiple_training_labels": 0,
+    "most_frequent_match": 2
+  }
+}

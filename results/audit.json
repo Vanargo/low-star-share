@@ -1,0 +1,40 @@
+{
+  "inputs": {
+    "train_dev": "541c046f5faa29a6ca019a1c2c828bd2a525e2ce25ab49e7b633f2eb39270780",
+    "test": "06b413c32ff94ebc543381b4d54acb786395313969aa2b677a834aaad150b1ae"
+  },
+  "labels": [
+    "name,label",
+    "1 star,0",
+    "2 stars,1",
+    "3 stars,2",
+    "4 stars,3",
+    "5 stars,4"
+  ],
+  "roles": {
+    "training": {
+      "products": 100,
+      "rows": 20000,
+      "repeated_rows": 1008,
+      "shared_unique": {}
+    },
+    "dev": {
+      "products": 1000,
+      "rows": 200000,
+      "repeated_rows": 6862,
+      "shared_unique": {
+        "training": 307
+      }
+    },
+    "test": {
+      "products": 5000,
+      "rows": 1000000,
+      "repeated_rows": 44958,
+      "shared_unique": {
+        "dev": 4755,
+        "training": 318
+      }
+    }
+  },
+  "unique_vectors": 1161890
+}
