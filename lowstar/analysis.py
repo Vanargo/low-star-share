@@ -201,12 +201,12 @@ def evaluate(path, pred, role, truth, source, pairs=None):
         own = np.abs(np.cumsum(truth - p, axis=1)[:, :4]).mean()
         guard(abs(own - nmd(truth, p)) < 1e-10, "external T3 disagreement")
         summary["original_T3"][k] = float(own)
-    pairs = [("E", "L"), ("PCC", "E"), ("PCC", "L")] + [
+    contrasts = [("E", "L"), ("PCC", "E"), ("PCC", "L")] + [
         (v + "_E", v + "_L") for v in ("weak", "strong", "empirical")
     ]
     columns = {
         a + "-" + b: errors[a] - errors[b]
-        for a, b in pairs
+        for a, b in contrasts
         if a in errors and b in errors
     }
     for k, d in columns.items():
